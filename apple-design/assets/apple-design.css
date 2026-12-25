@@ -1,0 +1,142 @@
+/* Optional web starting points. Scope to one [data-ad] root. No web fonts, icon downloads or global reset. */
+[data-ad] {
+  color-scheme: light;
+  --ad-bg: #f5f5f7;
+  --ad-surface: #fff;
+  --ad-ink: #1d1d1f;
+  --ad-muted: #57575e;
+  --ad-line: #d8d8dd;
+  --ad-boundary: #787880;
+  --ad-accent: #005fbe;
+  --ad-on-accent: #fff;
+  --ad-danger: #b3261e;
+  --ad-hover: #e9e9ee;
+  --ad-pane: rgb(255 255 255 / 94%);
+  --ad-gap: .5rem;
+  --ad-inset: clamp(1rem, 4vw, 2rem);
+  --ad-radius: 1rem;
+  --ad-target: max(44px, 2.75rem);
+  --ad-time: 150ms;
+  --ad-ease: cubic-bezier(.2, .7, .2, 1);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.5;
+  color: var(--ad-ink);
+  background-color: var(--ad-bg);
+}
+@media (prefers-color-scheme: dark) {
+  [data-ad]:where(:not([data-appearance="light"])) {
+    color-scheme: dark;
+    --ad-bg: #101012;
+    --ad-surface: #202024;
+    --ad-ink: #f5f5f7;
+    --ad-muted: #b8b8c1;
+    --ad-line: #3e3e45;
+    --ad-boundary: #858590;
+    --ad-accent: #83bfff;
+    --ad-on-accent: #071a2e;
+    --ad-danger: #ff938a;
+    --ad-hover: #303036;
+    --ad-pane: rgb(32 32 36 / 94%);
+  }
+}
+[data-ad]:where([data-appearance="dark"]) {
+  color-scheme: dark;
+  --ad-bg: #101012;
+  --ad-surface: #202024;
+  --ad-ink: #f5f5f7;
+  --ad-muted: #b8b8c1;
+  --ad-line: #3e3e45;
+  --ad-boundary: #858590;
+  --ad-accent: #83bfff;
+  --ad-on-accent: #071a2e;
+  --ad-danger: #ff938a;
+  --ad-hover: #303036;
+  --ad-pane: rgb(32 32 36 / 94%);
+}
+
+[data-ad] :where(.ad-bar, .ad-row, .ad-button, .ad-field) { box-sizing: border-box }
+[data-ad] :where(.ad-bar, .ad-row) {
+  display: flex;
+  gap: calc(1.5 * var(--ad-gap));
+  align-items: center;
+  flex-wrap: wrap;
+  padding: .75rem var(--ad-inset);
+  background-color: var(--ad-surface);
+}
+[data-ad] :where(.ad-bar, .ad-row) > * { min-inline-size: 0; overflow-wrap: anywhere }
+[data-ad] .ad-bar { border-block-end: 1px solid var(--ad-line) }
+[data-ad] .ad-row + .ad-row { border-block-start: 1px solid var(--ad-line) }
+[data-ad] .ad-secondary { color: var(--ad-muted) }
+[data-ad] .ad-error { color: var(--ad-danger) }
+[data-ad] .ad-link { color: var(--ad-accent); text-underline-offset: .16em; text-decoration: underline }
+[data-ad] :where(.ad-button, .ad-field) {
+  color: inherit;
+  font: inherit;
+  min-block-size: var(--ad-target);
+  max-inline-size: 100%;
+  padding: .55em 1em;
+}
+[data-ad] .ad-field {
+  min-inline-size: 0;
+  inline-size: 100%;
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-boundary);
+  border-radius: calc(.65 * var(--ad-radius));
+}
+[data-ad] .ad-field::placeholder { color: var(--ad-muted); opacity: 1 }
+[data-ad] .ad-field[aria-invalid="true"] { border-color: var(--ad-danger) }
+[data-ad] .ad-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ad-gap);
+  min-inline-size: var(--ad-target);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--ad-accent);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--ad-time) var(--ad-ease), transform var(--ad-time) var(--ad-ease);
+}
+[data-ad] .ad-button[data-kind="primary"] { color: var(--ad-on-accent); background: var(--ad-accent) }
+[data-ad] .ad-button[data-kind="danger"] { color: var(--ad-danger) }
+[data-ad] .ad-button:disabled {
+  color: var(--ad-muted);
+  background: var(--ad-hover);
+  border-color: var(--ad-line);
+  cursor: default;
+}
+@media (hover: hover) {
+  [data-ad] .ad-button:enabled:not([data-kind="primary"]):hover { background: var(--ad-hover) }
+  [data-ad] .ad-button[data-kind="primary"]:enabled:hover { text-decoration: underline; text-underline-offset: .16em }
+}
+[data-ad] .ad-button:enabled:active { transform: scale(.98); text-decoration: underline }
+[data-ad] :is(.ad-row, .ad-bar, .ad-button, .ad-field)[hidden] { display: none }
+[data-ad] :focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 3px }
+
+/* Enable an optical approximation only on explicitly selected bars, with a solid fallback. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+    [data-ad]:not([data-solid]) .ad-bar[data-glass] {
+      background-color: var(--ad-pane);
+      -webkit-backdrop-filter: saturate(125%) blur(18px);
+      backdrop-filter: saturate(125%) blur(18px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ad] { --ad-time: 0ms }
+  [data-ad] .ad-button:enabled:active { transform: none }
+}
+@media (prefers-contrast: more) {
+  [data-ad] { --ad-muted: var(--ad-ink); --ad-boundary: var(--ad-ink); --ad-line: var(--ad-ink) }
+  [data-ad] .ad-button { border-color: currentColor }
+}
+@media (forced-colors: active) {
+  [data-ad] .ad-button, [data-ad] .ad-field { border: 1px solid ButtonText }
+  [data-ad] :focus-visible { outline-color: Highlight }
+}

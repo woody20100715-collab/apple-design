@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apple Design"
+  short_description: "为网页和应用设计苹果风格的界面，兼顾内容层次、交互与无障碍体验"
+  default_prompt: "请用 $apple-design 设计或优化这个界面，保留品牌特征，按目标平台处理布局、交互和无障碍细节。"
+
+policy:
+  allow_implicit_invocation: true
